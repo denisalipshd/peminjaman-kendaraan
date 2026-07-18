@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Kendaraan extends Model
+{
+    protected $fillable = [
+        'nama_kendaraan',
+        'merk',
+        'tahun',
+        'status',
+        'gambar',
+    ];
+
+    public function pinjamen()
+    {
+        return $this->hasMany(Pinjaman::class);
+    }
+}
