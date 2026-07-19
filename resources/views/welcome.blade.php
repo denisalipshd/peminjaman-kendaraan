@@ -123,16 +123,15 @@
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-center gap-12 items-center">
-                <!-- Left Content -->
                 <div class="text-center z-10">
                     <span class="inline-block bg-blue-50 text-primary px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-4 border border-blue-100">
-                        🛡️ Layanan Pinjam Terpercaya di Indonesia
+                        🛡️ Dispora Kota Semarang
                     </span>
-                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-dark leading-tight mb-6">
-                        Pinjam Kendaraan <br class="hidden sm:inline"> Jadi <span class="text-primary">Lebih Mudah</span>
+                    <h1 class="text-4xl sm:text-5xl font-bold text-dark leading-tight mb-6">
+                        Sistem Peminjaman Kendaraan Dinas <br class="hidden sm:inline"> Dispora <span class="text-primary">Kota Semarang</span>
                     </h1>
-                    <p class="text-base sm:text-lg text-slate-600 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        Nikmati perjalanan aman dan nyaman dengan armada mobil pilihan kami yang selalu prima, bersih, dan siap menemani segala kebutuhan petualangan Anda.
+                    <p class="text-base sm:text-lg text-slate-600 mb-8 max-w-xl mx-auto leading-relaxed">
+                        Layanan peminjaman kendaraan dinas untuk mendukung kegiatan operasional dan program kerja Dispora Kota Semarang secara tertib, transparan, dan akuntabel.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4 justify-center">
                         <a href="#kendaraan" class="bg-primary hover:bg-secondary text-white px-8 py-4 rounded-xl font-medium shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 text-center">
@@ -291,7 +290,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <span class="text-primary text-xs font-bold uppercase tracking-wider bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100">Alur Pinjam</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-dark mt-4 mb-4">Cara Mudah Menyewa</h2>
+                <h2 class="text-3xl sm:text-4xl font-bold text-dark mt-4 mb-4">Cara Mudah Meminjam Kendaraan</h2>
                 <p class="text-slate-500 text-sm sm:text-base">Mulai perjalanan impian Anda hanya dalam empat tahapan langkah pemesanan yang praktis.</p>
             </div>
 
@@ -324,7 +323,7 @@
                         <span class="absolute -top-1 -right-1 w-7 h-7 bg-primary text-white text-xs font-bold rounded-full flex items-center justify-center border-2 border-white shadow">3</span>
                     </div>
                     <h3 class="text-lg font-bold text-dark mb-2">Konfirmasi</h3>
-                    <p class="text-slate-500 text-sm max-w-xs leading-relaxed">Lakukan konfirmasi pembayaran dengan beragam metode opsi aman yang tersedia.</p>
+                    <p class="text-slate-500 text-sm max-w-xs leading-relaxed">Pastikan semua data sudah benar sebelum mengirim pengajuan peminjaman.</p>
                 </div>
 
                 <!-- Step 4 -->
@@ -350,9 +349,9 @@
             <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-blue-400/20 rounded-full blur-2xl pointer-events-none"></div>
 
             <div class="relative z-10 max-w-2xl mx-auto">
-                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Siap Menyewa Kendaraan?</h2>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Siap Meminjam Kendaraan?</h2>
                 <p class="text-blue-100 text-base sm:text-lg mb-8 leading-relaxed">
-                    Dapatkan kemudahan memesan mobil sekarang juga. Perjalanan nyaman dan menyenangkan bersama keluarga telah menanti di depan mata Anda.
+                    Dapatkan kemudahan meminjam kendaraan sekarang juga. Perjalanan nyaman dan menyenangkan bersama keluarga telah menanti di depan mata Anda.
                 </p>
                 <a href="#kendaraan" class="inline-block bg-white hover:bg-slate-50 text-primary px-8 py-4 rounded-xl font-bold text-base shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
                     Booking Sekarang <i class="fa-solid fa-calendar-days ml-2"></i>
