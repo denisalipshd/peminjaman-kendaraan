@@ -16,6 +16,8 @@ return new class extends Migration
             $table->string('nik', 16)->unique();
             $table->string('nama');
             $table->string('no_hp');
+            $table->string('email')->unique();
+            $table->string('password');
             $table->string('alamat');
             $table->timestamps();
         });

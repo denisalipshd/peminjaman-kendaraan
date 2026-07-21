@@ -18,7 +18,7 @@ class PinjamanResource extends Resource
 {
     protected static ?string $model = Pinjaman::class;
 
-    protected static ?string $navigationLabel = 'Pinjaman';
+    protected static ?string $navigationLabel = 'Peminjaman';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 

@@ -22,6 +22,17 @@ class CustomerForm
                     ->required()
                     ->maxLength(255),
 
+                TextInput::make('email')
+                    ->email()
+                    ->required()
+                    ->unique(ignoreRecord: true),
+
+                TextInput::make('password')
+                    ->password()
+                    ->required()
+                    ->minLength(6)
+                    ->maxLength(255),
+
                 TextInput::make('no_hp')
                     ->label('No HP')
                     ->tel()

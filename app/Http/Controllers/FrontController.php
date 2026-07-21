@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Kendaraan;
 use App\Models\Customer;
 use App\Models\Pinjaman;
+use Illuminate\Support\Facades\Auth;
 
 class FrontController extends Controller
 {
@@ -18,26 +19,12 @@ class FrontController extends Controller
     public function storePinjam(Request $request)
     {
         $request->validate([
-            'nik' => 'required|string|max:16',
-            'nama' => 'required|string|max:255',
-            'no_hp' => 'required|string|max:20',
-            'alamat' => 'required|string',
             'kendaraan_id' => 'required|exists:kendaraans,id',
             'tanggal_pinjam' => 'required|date',
             'tanggal_kembali' => 'required|date|after:tanggal_pinjam',
         ]);
 
-        // Simpan customer jika belum ada
-        $customer = Customer::firstOrCreate(
-            [
-                'nik' => $request->nik,
-            ],
-            [
-                'nama' => $request->nama,
-                'no_hp' => $request->no_hp,
-                'alamat' => $request->alamat,
-            ]
-        );
+        $customer = Auth::guard('customer')->user();
 
         $kendaraan = Kendaraan::findOrFail($request->kendaraan_id);
 
@@ -57,27 +44,5 @@ class FrontController extends Controller
         return redirect()
             ->route('front.index')
             ->with('success', 'Pinjaman berhasil disimpan.');
-    }
-
-    public function searchCustomer(Request $request)
-    {
-        $nik = $request->query('nik');
-
-        if (!$nik) {
-            return response()->json(['error' => 'NIK tidak boleh kosong'], 400);
-        }
-
-        $customer = Customer::where('nik', $nik)->first();
-
-        if ($customer) {
-            return response()->json([
-                'nik' => $customer->nik,
-                'nama' => $customer->nama,
-                'no_hp' => $customer->no_hp,
-                'alamat' => $customer->alamat,
-            ]);
-        } else {
-            return response()->json(['error' => 'Customer tidak ditemukan'], 404);
-        }
     }
 }

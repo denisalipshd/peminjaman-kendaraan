@@ -41,7 +41,7 @@ const navLinks = document.querySelectorAll(".nav-link");
 window.addEventListener("scroll", () => {
     let current = "";
     sections.forEach((section) => {
-        const sectionTop = section.offsetTop - 120; // offset for sticky navbar
+        const sectionTop = section.offsetTop - 120;
         const sectionHeight = section.clientHeight;
         if (window.pageYOffset >= sectionTop) {
             current = section.getAttribute("id");
@@ -74,38 +74,3 @@ function closeModal() {
     document.getElementById("pinjamModal").classList.remove("flex");
     document.getElementById("pinjamModal").classList.add("hidden");
 }
-
-// search customer
-const btnCari = document.getElementById("btnCari");
-const searchNIK = document.getElementById("search_nik");
-const nikInput = document.getElementById("nik");
-const namaInput = document.getElementById("nama");
-const noHpInput = document.getElementById("no_hp");
-const alamatInput = document.getElementById("alamat");
-
-btnCari.addEventListener("click", async () => {
-    const nik = searchNIK.value;
-
-    if (!nik) {
-        alert("NIK tidak boleh kosong");
-        return;
-    }
-
-    try {
-        const response = await fetch(`/search-customer?nik=${nik}`);
-        const data = await response.json();
-
-        if (data.error) {
-            alert(data.error);
-            return;
-        }
-
-        nikInput.value = nik;
-        namaInput.value = data.nama;
-        noHpInput.value = data.no_hp;
-        alamatInput.value = data.alamat;
-    } catch (error) {
-        console.error("Error:", error);
-        alert("Terjadi kesalahan saat mencari customer");
-    }
-});

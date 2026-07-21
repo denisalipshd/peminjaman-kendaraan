@@ -22,6 +22,10 @@ class CustomersTable
                     ->searchable()
                     ->sortable(),
 
+                TextColumn::make('email')
+                    ->searchable()
+                    ->sortable(),
+
                 TextColumn::make('no_hp'),
 
                 TextColumn::make('alamat')

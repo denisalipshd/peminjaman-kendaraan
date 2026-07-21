@@ -79,7 +79,10 @@
 
                 <!-- Desktop Action Buttons -->
                 <div class="hidden md:flex items-center space-x-4">
-                    <a href="/admin/login" class="text-sm font-semibold text-slate-700 hover:text-primary transition-colors duration-200">Masuk</a>
+                    <form action="{{ route('logout') }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit" class="text-sm font-semibold text-slate-700 hover:text-primary transition-colors duration-200">Logout</button>
+                    </form>
                     <a href="#kendaraan" class="bg-primary hover:bg-secondary text-white px-5 py-2.5 rounded-xl font-medium text-sm shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
                         Pinjam Sekarang
                     </a>
@@ -103,7 +106,10 @@
                 <a href="#footer" class="mobile-nav-link block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Kontak</a>
                 <hr class="border-slate-100 my-2">
                 <div class="flex flex-col gap-3 px-3">
-                    <button class="text-left font-semibold text-slate-700 hover:text-primary py-2">Masuk</button>
+                    <form action="{{ route('logout') }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit" class="text-left font-semibold text-slate-700 hover:text-primary py-2">Logout</button>
+                    </form>
                     <a href="#kendaraan" class="bg-primary hover:bg-secondary text-white text-center py-3 rounded-xl font-medium shadow-md transition-all duration-300">
                         Pinjam Sekarang
                     </a>
@@ -437,7 +443,7 @@
             <!-- Header (Fixed at top of modal) -->
             <div class="flex justify-between items-center border-b p-4 md:p-5 flex-shrink-0">
                 <h2 class="text-xl md:text-2xl font-bold text-gray-800">
-                    Form Penyewaan Kendaraan
+                    Form Peminjaman Kendaraan
                 </h2>
                 <button onclick="closeModal()" class="text-3xl text-gray-500 hover:text-red-500 leading-none p-2">
                     &times;
@@ -449,7 +455,6 @@
                 @csrf
 
                 <input type="hidden" name="kendaraan_id" id="kendaraan_id">
-                {{-- <input type="hidden" name="harga_per_hari" id="harga_per_hari"> --}}
 
                 <!-- Alert Sukses -->
                 @session('success')
@@ -461,76 +466,7 @@
                 @endsession
 
                 <!-- Body Content -->
-                <div class="overflow-y-auto p-4 md:p-6 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-
-                    <!-- ===================== -->
-                    <!-- DATA CUSTOMER -->
-                    <!-- ===================== -->
-                    <div class="space-y-4">
-                        <h3 class="font-bold text-lg border-b pb-2 text-gray-700">
-                            Data Customer
-                        </h3>
-
-                        <div class="space-y-3">
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">NIK</label>
-                                <div class="flex gap-2">
-                                    <input
-                                        type="text"
-                                        name="search_nik"
-                                        id="search_nik"
-                                        class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                                        placeholder="Masukkan NIK"
-                                    >
-                                    <button
-                                        type="button"
-                                        id="btnCari"
-                                        class="px-4 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition">
-                                        Cari
-                                    </button>
-                                </div>
-                                <small class="text-xs text-gray-500 block mt-1">
-                                    Jika sudah pernah menyewa cukup masukkan NIK.
-                                </small>
-                            </div>
-                            
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">NIK</label>
-                                <input
-                                    type="text"
-                                    name="nik"
-                                    id="nik"
-                                    class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                            </div>
-
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Nama</label>
-                                <input
-                                    type="text"
-                                    name="nama"
-                                    id="nama"
-                                    class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                            </div>
-                            
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">No HP</label>
-                                <input
-                                    type="text"
-                                    name="no_hp"
-                                    id="no_hp"
-                                    class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                            </div>
-                            
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
-                                <textarea
-                                    name="alamat"
-                                    id="alamat"
-                                    rows="3"
-                                    class="w-full border rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
-                            </div>
-                        </div>
-                    </div>
+                <div class="overflow-y-auto p-4 md:p-6 grid grid-cols-1 gap-6 md:gap-8">  
 
                     <!-- ===================== -->
                     <!-- DATA PINJAM -->
